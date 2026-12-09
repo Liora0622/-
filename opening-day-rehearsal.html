@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>两只羊 · 开业日彩排</title><style>
+:root{color-scheme:light;--ink:#202c37;--muted:#4c5e63;--bg:#eef2e9;--line:#d5ded4;--card:#fffefa;--accent:#245444;--mint:#e4f0df}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:auto;padding:22px clamp(14px,4vw,36px) 42px}.hero{padding:clamp(20px,5vw,44px);background:#183a36;color:#fff8e5;border-radius:24px;display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}.hero h1{font-size:clamp(27px,6vw,49px);line-height:1.16;letter-spacing:.02em;margin:.2em 0}.hero p{margin:8px 0 0;color:#e1ece1}.hero .eyebrow{color:#f5d38e}.badge{padding:6px 11px;border:1px solid #e6d2a1;border-radius:40px;font-size:12px;color:#f3e3b8}.eyebrow{font-weight:750;font-size:12px;letter-spacing:.09em;color:#355e52}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.metric,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(11px,2vw,20px)}.metric small,.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:clamp(20px,3.2vw,32px);font-variant-numeric:tabular-nums;line-height:1.45}.metric:nth-child(2){background:#f9efdb}.metric:nth-child(3){background:#e1efe3}.metric:nth-child(4){background:#eee7f0}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}button{font:inherit;border:1px solid #9fb4aa;border-radius:10px;padding:9px 13px;background:#fffefa;color:var(--ink);cursor:pointer;min-height:42px}button[aria-pressed=true],button[data-go="1"]:not([disabled]){background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible{outline:3px solid #9c5928;outline-offset:2px}button[disabled]{opacity:.45;cursor:default}#export{margin-inline-start:auto}#content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.steps{position:relative;max-height:430px;overflow:auto;padding:4px 7px 4px 3px;scrollbar-gutter:stable}.step{display:grid;grid-template-columns:85px 1fr;width:100%;text-align:left;gap:5px;margin-bottom:5px;padding:8px 9px;font-size:14px}.step span{color:var(--muted);font-variant-numeric:tabular-nums}.step.current{background:var(--mint);border-color:#3e7456}.card h2{line-height:1.25;font-size:clamp(20px,3vw,27px);margin:0 0 12px}.detail h2{margin-top:8px}.result{background:var(--mint);border:1px solid #b8d2bf;padding:12px;border-radius:10px;margin:12px 0}.move{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.tiny,footer{color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{font-size:14px;padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;text-align:left;width:53%;color:var(--muted)}td{text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-weight:650}footer{margin-top:19px}@media(max-width:700px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#content{grid-template-columns:1fr}.steps{max-height:155px}.detail{grid-row:1}.step{grid-template-columns:81px 1fr}#export{margin-inline-start:0}}
+</style></head><body><main><header class="hero"><div><div class="eyebrow">两只羊 / 运营演练 01</div><h1>开业日彩排</h1><p>12月26日 10:00 → 次日 02:00 · 前台 A / B 两班</p></div><div class="badge">模拟场景，不是客流预测</div></header><div id="metrics" class="metrics" aria-label="当前数据"></div><nav aria-label="选择查看方式"><button data-view="time" aria-pressed="true">逐步彩排</button><button data-view="shift" aria-pressed="false">两班交接</button><button data-view="owner" aria-pressed="false">老板账本</button><button id="export">下载模拟流水 CSV</button></nav><div id="content"></div><footer>独立沙盘，不改体验版、不收款。收款、充值、消费及赠送各算各的；未计成本，不是利润，也不是正式小程序联机验收。</footer></main><script>
+const E=[
+['10:00','open','开门交接','前台 A 登录；检查桌态、收款渠道和备用编号单。'],
+['10:20','start','中包01 · 预约客4位','核对预约并开台；订单 A01，原预约归 A。','A01','中包01',4,16800,'A'],
+['10:22','top','会员甲首充500送100','前台确认模拟到账；收款和赠送分开记，发纪念卡 No.001。','甲',50000,10000],
+['10:40','start','公共桌01 · 自然到店4位','开台并记录当班 A。','A02','公共桌01',4,9800,''],
+['10:41','top','会员乙自定义充值100','只增加本金，不送余额。','乙',10000,0],
+['11:30','item','两罐饮料','顾客点单，前台确认计入 A01。','A01',1600],
+['12:20','dice','公共桌01摇到豹子','登记三颗相同点数。只免基础房费，不免商品。','A02',9800,0],
+['13:10','start','大包01 · 自然到店4位','确认开台，留出下午场。','A03','大包01',4,19800,''],
+['14:00','start','公共桌02 · 自然到店4位','公共桌01尚在使用，但两张公共桌可独立开台。','A05','公共桌02',4,8800,''],
+['14:14','extra','中包01续一小时','核对下个预约不冲突，续时计入原单，不新增开台。','A01',3000],
+['14:30','item','公共桌01一份饮料','赠饮不当作商品销售；本单这罐为顾客另购。','A02',800],
+['14:40','close','公共桌01结账 ¥8','基础房费已免，只扣会员乙本金 8 元。','A02','乙'],
+['14:42','promo','打车到店补贴 ¥20','乙提交当日到店电子发票；前台核验，一车一次。入活动余额，不计实收。','乙',2000,'车票-001'],
+['15:00','dice','大包01摇到对子','登记可乐2罐、雪碧2罐。赠饮和付费商品分记。','A03',0,4],
+['15:10','item','大包01另点商品','确认 ¥24 计入桌单。','A03',2400],
+['15:20','close','中包01结账 ¥214','扣甲本金；此前充入的500元不重复计实收。','A01','甲'],
+['15:22','promo','甲领取 ¥8.80 见面礼','核验非打车、已入座消费；与打车补贴不叠加。','甲',880,'见面-甲'],
+['16:00','start','中包02 · 预约客4位','前台 A 开台。要跨交班，预约归 A，晚班由 B 结账。','A04','中包02',4,16800,'A'],
+['16:35','item','公共桌02点单 ¥16','实际确认销售者为 A。','A05',1600],
+['17:00','item','中包02点商品 ¥20','A 确认销售，B 后续收款也不改变销售归属。','A04',2000],
+['17:10','close','大包01结账 ¥222','非余额支付，实际收到222元。','A03','现付'],
+['17:30','walk','4位进店看环境','未开台、未消费，只计客流。',4],
+['17:45','noShow','一笔预约未到','状态记未到，不计开台业绩，不虚增客流。'],
+['18:00','close','公共桌02结账 ¥104','按原单收款，交班前桌台清空。','A05','现付'],
+['18:00','handover','A → B：交班','锁存 A 班报表；把还在玩的中包02桌单交给 B。'],
+['18:00','wolf','狼人杀晚场满12位','18:00–22:00；满员锁场后模拟收12席，同场锁两张公共桌。','W02',12],
+['18:20','start','中包01 · 预约客4位','B 开台。新到 4 位玩家，由会员甲账户代付。','B01','中包01',4,16800,'B'],
+['19:10','item','中包01点单 ¥16','B 确认计入 B01。','B01',1600],
+['20:00','close','跨班中包02结账 ¥188','B 操作，开台归 A；商品20元仍归 A。','A04','甲'],
+['21:00','refund','会员乙原单模拟退 ¥30','仅退本笔未用本金，按原路退款单列；赠送不当作退款。','乙',3000],
+['22:00','wolf','狼人杀夜场到场8位','22:00–次日02:00；未预约的8人到场付，每席 ¥19.80。','W03',8],
+['22:20','close','中包01结账 ¥184','甲本金余98先扣完，剩下86从赠送扣。','B01','甲'],
+['23:00','offline','短时断网，手写编号 TEST-001','另售 ¥12 商品；先开纸单，网络恢复后补录同一个编号。','TEST-001',1200],
+['23:08','offline','恢复网络后重试同一纸单','同编号不再确认收款、不重复录销售。','TEST-001',1200],
+['次日02:00','handover','B 班收尾 · 营业日关账','仍归 12 月 26 日营业日，付款时间照原时间保留。']
+];
+const money=f=>'¥'+(f/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const blank=()=>({people:0,players:0,rooms:{},members:{甲:{p:0,g:0,r:0},乙:{p:0,g:0,r:0}}, rows:[],audit:[],paper:new Set(),claims:new Set(),visits:[],pending:[],acts:[]});
+const shift=(i)=>i<E.findIndex(e=>e[1]==='handover')?'A':'B';
+const check=(x,s)=>{if(!x)throw Error(s)};
+function summarize(t){const sum=k=>t.reduce((a,x)=>a+(x[k]||0),0);return Object.fromEntries(['gross','top','direct','refund','sales','room','goods','wolf','principal','gift','reward','issued','issuedReward','waived','seatCount'].map(k=>[k,sum(k)]))}
+function fund(x,s,n){const m=x.members[n];check(m&&m.p+m.g+m.r>=s,'会员余额不足');const p=Math.min(m.p,s),g=Math.min(m.g,s-p),r=s-p-g;m.p-=p;m.g-=g;m.r-=r;return {principal:p,gift:g,reward:r}}
+function simulate(to=E.length-1){const x=blank();
+ for(let i=0;i<=to;i++){
+  const [at,kind,title,desc,id,a,b,c,d]=E[i],who=shift(i),op={at,title,who,id:id||'',kind},push=(v)=>x.rows.push({...op,...v});
+  const rr=x.rooms[id];let note='';
+  switch(kind){
+   case 'start':check(!Object.values(x.rooms).some(q=>!q.closed&&q.name===a),'房间重复开台');x.rooms[id]={name:a,people:b,base:c,owner:d||who,reserved:!!d,staff:who,items:[],ext:0,discount:0,closed:false};x.people+=b;x.players+=b;break;
+   case 'top': x.members[id].p+=a;x.members[id].g+=b;push({gross:a,top:a,issued:b});note='新增实收 '+money(a)+'；赠送 '+money(b)+' 单列';break;
+   case 'item':check(rr&&!rr.closed,'点到非本桌');rr.items.push({fen:a,seller:who});note='应收桌单增加 '+money(a)+'，尚未收款';break;
+   case 'extra':check(rr&&!rr.closed,'续时桌单无效');rr.ext+=a;note='原桌单增加 '+money(a);break;
+   case 'dice':check(rr&&!rr.closed&&!rr.dice&&a<=rr.base,'重复或无效摇骰');rr.dice=true;rr.discount=a;x.acts.push({at,who,title,detail:a?'减免 '+money(a):'赠饮 '+b+' 罐'});note=a?'基础费减免 '+money(a):'赠饮不计销售';break;
+   case 'promo':check(!x.claims.has(b),'活动重复');x.claims.add(b);x.members[id].r+=a;push({issuedReward:a});x.acts.push({at,who,title,detail:'活动余额 '+money(a)});break;
+   case 'close':{check(rr&&!rr.closed,'桌单重复结账');rr.closed=true;const room=rr.base-rr.discount+rr.ext,goods=rr.items.reduce((n,q)=>n+q.fen,0),sales=room+goods,direct=a==='现付'?sales:0;const split=direct?{}:fund(x,sales,a);
+    push({gross:direct,direct,sales,room,goods,waived:rr.discount,...split});x.visits.push({owner:rr.owner,reserved:rr.reserved,closedAt:at,id});x.pending.push(...rr.items.map(q=>({...q,id})));note='桌费 '+money(room)+' ＋ 商品 '+money(goods)+'；'+(direct?'直接收款 '+money(direct):'扣本金 '+money(split.principal)+'、赠送 '+money(split.gift)+'、活动余额 '+money(split.reward));break;}
+   case 'wolf':check(a>0&&a<=12&&!Object.values(x.rooms).some(q=>!q.closed&&q.name.startsWith('公共桌')),'狼人杀与公共桌冲突或超座');x.people+=a;x.players+=a;for(let seat=1;seat<=a;seat++)push({id:id+'-'+String(seat).padStart(2,'0'),gross:1980,direct:1980,sales:1980,wolf:1980,seatCount:1});x.visits.push({owner:who,reserved:a===12,closedAt:at,id});note=a+' 个座位分别记单；合计 '+money(a*1980);break;
+   case 'walk':x.people+=id;break;
+   case 'refund':check(x.members[id].p>=a,'原单剩余本金不足');x.members[id].p-=a;push({refund:a});note='实收不回填负向销售，退款独列 '+money(a);break;
+   case 'offline':if(x.paper.has(id)){note='已存在，新增收款 ¥0.00';break;}x.paper.add(id);push({gross:a,direct:a,goods:a,sales:a});x.pending.push({seller:who,fen:a,id});note='只认纸单号 '+id+'；录入一次';break;
+  }
+  x.audit.push({...op,desc,note});
+ }return x;
+}
+const end=simulate(), totals=summarize(end.rows);
+check(end.people===48&&end.players===44,'人数不符');
+check(totals.sales===132800&&totals.gross===133400&&totals.top===60000&&totals.direct===73400&&totals.refund===3000&&totals.waived===9800,'汇总不符');
+const totalM=key=>Object.values(end.members).reduce((n,m)=>n+m[key],0);
+check(totalM('p')===6200&&totalM('g')===1400&&totalM('r')===2880&&end.rows.filter(r=>r.id==='TEST-001').length===1,'余额或重试错误');
+check(totals.sales===totals.direct+totals.principal+totals.gift+totals.reward,'消费不平');
+check(totals.top-totals.refund-totals.principal===totalM('p')&&totals.issued-totals.gift===totalM('g')&&totals.issuedReward-totals.reward===totalM('r'),'余额不平');
+const esc=z=>String(z).replace(/[&<>"']/g,r=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[r]));
+const $=id=>document.getElementById(id);
+const cell=(x,t)=>'<tr><th scope="row">'+esc(t)+'</th><td>'+esc(x)+'</td></tr>';
+const table=(s)=>'<table><tbody>'+s+'</tbody></table>';
+const card=(t,h)=>'<section class="card"><h2>'+esc(t)+'</h2>'+h+'</section>';
+function metrics(x){const t=summarize(x.rows);return '<div class="metric"><small>到店人次</small><strong>'+x.people+'</strong><span>其中 '+x.players+' 位上桌</span></div><div class="metric"><small>已结消费</small><strong>'+money(t.sales)+'</strong><span>不含储值充值</span></div><div class="metric"><small>净收款</small><strong>'+money(t.gross-t.refund)+'</strong><span>收款减退款，不是利润</span></div><div class="metric"><small>发放活动余额</small><strong>'+money(t.issuedReward)+'</strong><span>不计实收</span></div>'}
+function ops(x){return x.audit.map((r,i)=>'<button class="step '+(i===cursor?'current':'')+'" data-jump="'+i+'" '+(i===cursor?'aria-current="step"':'')+'><span>'+esc(r.at)+'</span><strong>'+esc(r.title)+'</strong></button>').join('')}
+function counts(who,subset){const vs=subset.visits.filter(r=>r.owner===who);return {b:vs.filter(r=>r.reserved).length,w:vs.filter(r=>!r.reserved).length,t:subset.rows.filter(r=>r.who===who).reduce((a,b)=>a+(b.top||0),0),g:subset.pending.filter(r=>r.seller===who).reduce((a,b)=>a+b.fen,0)}}
+function shiftReport(who){const splitAt=E.findIndex(e=>e[1]==='handover'), subset=who==='A'?simulate(splitAt-1):end, at=who==='A'?'18:00':'次日02:00';const v=counts(who,subset),full=counts(who,end), t=summarize(end.rows.filter(r=>r.who===who)), unmatched=who==='A'?'A04 · 中包02，未结 ¥188；前台 B 接手':'0 桌待结；狼人杀夜场已结束';return card(who+' 班 · '+(who==='A'?'10:00–18:00':'18:00–次日02:00'),'<p class="tiny">交班快照 '+at+'；预约锁台只计已兑现，跨班归原预约员工。</p>'+table(cell(v.b+' 台','预约锁台')+cell(v.w+' 台','自然到店开台')+cell(money(v.t),'会员充值')+cell(money(v.g),'已结商品销售')+cell(money(t.direct),'直接收款')+cell(money(t.gross),'收款合计（含充值）')+cell(money(t.refund),'退款')+cell(money(t.gross-t.refund),'净收款')+cell(money(who==='A'?92600:40800),'模拟渠道流水（退款前）')+cell(money((who==='A'?92600:40800)-t.gross),'核对差额')+cell(unmatched,'未结及交接'))+(who==='A'?'<p class="tiny">日终回看：A04 晚班结清后，A 归属更新为预约 '+full.b+' 台、商品 '+money(full.g)+'；原班交接快照不改。</p>':''));}
+function owner(){const t=totals;return card('收款账 · 钱怎么进出',table(cell(money(t.top),'充值入账')+cell(money(t.direct),'消费直接收款')+cell(money(t.gross),'收款合计')+cell(money(t.refund),'原路退款')+cell(money(t.gross-t.refund),'净收款')))+card('消费账 · 顾客买了什么',table(cell(money(t.room),'桌费（减免后，含续时）')+cell(money(t.goods),'商品（不含赠饮）')+cell(money(t.wolf),'狼人杀席费 · '+t.seatCount+' 席')+cell(money(t.sales),'消费合计')+cell(money(t.principal+t.gift+t.reward),'其中会员余额抵扣')))+card('会员账 · 不重复收款',table(cell(money(t.principal),'消耗本金')+cell(money(t.gift),'消耗充值赠送')+cell(money(t.reward),'消耗活动余额')+cell(money(totalM('p')),'剩余本金')+cell(money(totalM('g')),'剩余充值赠送')+cell(money(totalM('r')),'剩余活动余额')))+card('活动与异常',end.acts.map(x=>'<p><strong>'+esc(x.at)+' '+esc(x.title)+'</strong> · '+esc(x.detail)+'</p>').join('')+'<p>TEST-001 只入账一次；跨午夜仍归同一营业日。未到预约不算业绩。</p>');}
+let cursor=0,view='time';
+function render(){const curr=simulate(cursor);$('metrics').innerHTML=metrics(view==='time'?curr:end);$('content').innerHTML=view==='time'?'<aside class="steps" aria-label="彩排时间线">'+ops(end)+'</aside><article class="card detail"><div class="eyebrow">第 '+(cursor+1)+' / '+E.length+' 步 · 前台 '+curr.audit.at(-1).who+'</div><h2>'+esc(curr.audit.at(-1).title)+'</h2><p>'+esc(curr.audit.at(-1).desc)+'</p>'+(curr.audit.at(-1).note?'<div class="result">'+esc(curr.audit.at(-1).note)+'</div>':'')+table(cell(Object.entries(curr.rooms).filter(([,r])=>!r.closed).map(([id,r])=>r.name+' '+id).join('、')||'无','仍在使用的包间或公共桌')+cell(money(summarize(curr.rows).top),'累计充值')+cell(money(summarize(curr.rows).direct),'累计直接收款')+cell(money(summarize(curr.rows).refund),'累计退款'))+'<div class="move"><button data-go="-1" '+(cursor===0?'disabled':'')+'>上一步</button><button data-go="1" '+(cursor===E.length-1?'disabled':'')+'>下一步</button><button data-jump="'+(E.length-1)+'">跳到打烊</button></div></article>':view==='shift'?shiftReport('A')+shiftReport('B'):owner();document.querySelectorAll('[data-view]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.view===view));const selected=$('content').querySelector('.step.current');if(selected){const list=selected.parentElement;if(selected.offsetTop<list.scrollTop||selected.offsetTop+selected.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=selected.offsetTop-20;}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.view){view=b.dataset.view;render();return}if(b.dataset.jump!==undefined||b.dataset.go){cursor=Math.min(E.length-1,Math.max(0,b.dataset.jump!==undefined?Number(b.dataset.jump):cursor+Number(b.dataset.go)));view='time';render();return}if(b.id==='export'){const quote=z=>'"'+String(z??'').replaceAll('"','""')+'"',cols=['at','who','id','title','sales','gross','top','direct','refund','principal','gift','reward','issued','issuedReward','waived'];const header=['时间','班次','单号','事项','消费','实收','充值','直接收款','退款','扣本金','扣赠送','扣活动余额','发充值赠送','发活动余额','基础费减免'];const csv='\uFEFF'+[header.map(quote).join(','),...end.rows.map(r=>cols.map((k,i)=>quote(i<4?r[k]:((r[k]||0)/100).toFixed(2))).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='两只羊-开业日模拟流水.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}});
+render();</script></body></html>
