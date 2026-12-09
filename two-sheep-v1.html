@@ -121,29 +121,21 @@ let photos=getPhotos();
 function setPhotos(items){try{localStorage.setItem(photoKey,JSON.stringify(items));photos=items;return true}catch{notice='本机存储空间不足，照片没有保存。';return false}}
 const routeSides=[
  {name:'解放南路 · 西口',side:'解放南路路东',gate:'钱江方洲商业步行街西口',landmark:'中国银行盐都支行（钱江方洲西门）可作西侧路标。',direction:'从解放南路侧进商业步行街，沿内街向东走到中段，找「牛来乐鲜美牛肉」定位。',park:'钱江方洲 解放南路 停车场'},
- {name:'宝龙对面 · 东口',side:'宝龙对面的路西（迎宾南路侧）',gate:'钱江方洲商业街东门',landmark:'东门参照：迎宾南路126-11（学大教育公布地址）。',direction:'从迎宾南路侧进商业步行街，沿内街向西走到中段，找「牛来乐鲜美牛肉」定位。',park:'钱江方洲停车场 宝龙广场对面'}
+ {name:'宝龙对面 · 东口',side:'宝龙对面的路西（迎宾南路侧）',gate:'钱江方洲商业街东门',landmark:'东口附近可认国医仲景艾灸馆和 12 号楼。',direction:'从迎宾南路侧进商业步行街，沿内街向西走到中段，找「牛来乐鲜美牛肉」定位。',park:'钱江方洲停车场 宝龙广场对面'}
 ];
 function mapSearch(word){return 'https://uri.amap.com/search?keyword='+encodeURIComponent(word)+'&amp;city='+encodeURIComponent('盐城市')+'&amp;view=map&amp;src=two-sheep-demo'}
 function routePicture(){
  const west=routeStep===0;
- return '<svg class="guide-map" role="img" aria-label="'+(west?'解放南路路东停车，经西口步行向东':'宝龙对面路西停车，经东口步行向西')+'，前往商业步行街中段两只羊" viewBox="0 0 640 278" xmlns="http://www.w3.org/2000/svg">'+
- '<rect width="640" height="278" rx="22" fill="#E5F4FF"/><path d="M42 191 245 68 597 119 403 250 42 203Z" fill="#A8C5DD"/><path d="M42 191 245 61 597 111 403 241Z" fill="#F9FCFF" stroke="#B4D4E8"/>'+
- '<path d="M53 185 83 190 264 77 236 69Z M378 234 406 240 590 118 560 113Z" fill="#BED5EA"/>'+
- '<path d="M129 151 160 134 518 177 491 197Z" fill="#FFE7A9" stroke="#E2BD67" stroke-width="2"/>'+
- '<g stroke="#86B5A4" stroke-width="1.3"><path d="M192 107 243 72 288 80 236 115Z" fill="#CAEFDD"/><path d="M192 107v24l44 8v-24Z" fill="#A1CFBF"/><path d="M236 115 288 80v23l-52 36Z" fill="#B3DBC8"/><path d="M409 111 462 81 506 89 453 120Z" fill="#CAEFDD"/><path d="M409 111v21l44 9v-21Z" fill="#A1CFBF"/><path d="M453 120 506 89v21l-53 31Z" fill="#B3DBC8"/></g>'+
- '<g stroke="#D79790" stroke-width="1.3"><path d="M306 120 356 90 412 100 361 130Z" fill="#FFD7CD"/><path d="M306 120v25l55 10v-25Z" fill="#EEADA5"/><path d="M361 130 412 100v25l-51 30Z" fill="#F4BDB4"/></g>'+
- '<path d="'+(west?'M132 161 156 144 323 164':'M491 181 502 179 323 164')+'" stroke="#275C8D" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>'+
- '<circle cx="'+(west?'132':'491')+'" cy="'+(west?'161':'181')+'" r="12" fill="#275C8D" stroke="#fff" stroke-width="3"/><text x="'+(west?'132':'491')+'" y="'+(west?'166':'186')+'" fill="#fff" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700">P</text>'+
- '<path d="M322 160c-7-10-14-17-14-25a14 14 0 1 1 28 0c0 8-7 15-14 25Z" fill="#A84256" stroke="#fff" stroke-width="3"/><circle cx="322" cy="135" r="4" fill="#FFF"/>'+
- '<g font-family="system-ui,sans-serif" fill="#26364E" font-size="20" font-weight="750"><text x="20" y="39">西 · 解放南路</text><text x="620" y="39" text-anchor="end">迎宾南路 · 东</text><text x="620" y="60" text-anchor="end" fill="#465875" font-size="15">宝龙广场方向</text><text x="323" y="205" text-anchor="middle">两只羊</text></g>'+
- '<text x="323" y="226" text-anchor="middle" font-family="system-ui,sans-serif" fill="#465875" font-size="15">商业步行街中段</text></svg>';
+ const src=west?'two-sheep-route-west-r1.webp':'two-sheep-route-east-r1.webp';
+ const alt=west?'西侧停车场步行路线：从解放南路一侧前往两只羊':'东侧停车场步行路线：从宝龙对面停车区经商业街东口前往两只羊';
+ return '<a href="'+src+'" target="_blank" rel="noopener noreferrer" aria-label="查看原图：'+alt+'"><img class="guide-map" src="'+src+'" alt="'+alt+'" width="1122" height="1402" decoding="async"></a>';
 }
 function arrivalGuide(){
  const r=routeSides[routeStep];
  return '<section class="guide-wrap" aria-labelledby="photo-page-title"><header><small>两只羊 · 来店指南</small><h2 id="photo-page-title" tabindex="-1">门店指引</h2><p>江苏省盐城市亭湖区 · 钱江方洲商业步行街</p><p><strong>门口地图定位：</strong>牛来乐鲜美牛肉</p></header>'+
  '<a class="guide-link guide-primary" href="'+mapSearch('牛来乐鲜美牛肉')+'" target="_blank" rel="noopener noreferrer">在高德查找门口定位 ↗</a>'+
  '<div class="guide-controls" role="group" aria-label="选择停车方向">'+routeSides.map((side,i)=>'<button type="button" data-a="routeStep:'+i+'" aria-pressed="'+(i===routeStep)+'">'+side.name+'</button>').join('')+'</div>'+
- '<figure>'+routePicture()+'<figcaption>3D 风格路线示意，不按比例。图中的 P 仅代表停车方向，不是车库出入口坐标。</figcaption></figure>'+
+ '<figure>'+routePicture()+'<figcaption>点击查看大图。路线和停车区为示意，以现场标识为准。</figcaption></figure>'+
  '<ol class="guide-steps"><li><strong>停车：'+r.side+'</strong><span>店门口不好停车。请选对访客开放的车位，以现场标识为准。</span></li><li><strong>步行到'+r.gate+'</strong><span>'+r.landmark+'</span></li><li><strong>沿步行街走到两只羊门口</strong><span>'+r.direction+'</span></li></ol>'+
  '<a class="guide-link" href="'+mapSearch(r.park)+'" target="_blank" rel="noopener noreferrer">查这一侧附近的停车场 ↗</a><details class="guide-sources"><summary>入口参考与导航说明</summary><p>西口参考 <a href="https://www.yancheng.gov.cn/art/2025/11/17/art_13185_4380872.html" target="_blank" rel="noopener noreferrer">盐城市政府公告中的钱江方洲西门</a>；东口参考 <a href="https://www.keedu.cn/district/detail?id=43735" target="_blank" rel="noopener noreferrer">学大教育公布的商业街东门地址</a>。停车路线以现场出口标识为准。</p></details></section>';
 }
