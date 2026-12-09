@@ -40,7 +40,7 @@ function myTable(){
  if(!s.arrived||guestMode!=='arrive')return '';
  const active=s.rooms[s.joined];
  const i=active&&canJoin(active)?s.joined:[r=>myOpenRoom(r)&&canJoin(r),r=>myBooking(r)&&canJoin(r),r=>r.seatDemo&&canJoin(r)].map(test=>s.rooms.findIndex(test)).find(n=>n>=0);
- if(i===undefined)return panel('<h2>我的桌</h2><p>暂未找到你的桌。请联系前台开台，再到房间列表选座。</p>'+wide('查看房间','rooms'));
+ if(i===undefined)return panel('<h2>我的桌</h2><p>暂未找到你的桌。已开台的桌位可以直接选座。</p>'+wide('查看房间','rooms'));
  const r=s.rooms[i],confirmed=s.joined===i&&s.seat>=0;
  return panel('<small>'+ (r.seatDemo?'我的桌 · 演练':'我的桌')+'</small><h2>'+esc(guestRoomText(r.n))+' · '+(r.s==='使用中'?'已开台':'已预约')+'</h2>'+(confirmed?'<p>'+seatNames[s.seat]+'已确认</p>':'')+wide(confirmed?'查看座位':'选座','pick:'+i,true)+(confirmed&&r.s==='使用中'?wide('去点单','shop'):''));
 }
